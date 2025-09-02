@@ -1,0 +1,28 @@
+/* splash.css */
+/*
+.splash {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #111;
+  color: #fff;
+  font-size: 2rem;
+  animation: fadeOut 1s ease forwards;
+  animation-delay: 2.5s; 
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+*/
+
+.splash {
+  height: 100vh;
+  width: 100vw;
+  background: url("../splashscreen/splash.png") no-repeat center center;
+  background-size: cover; /* or contain */
+}

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import Hls from "hls.js";
 
-function HlsPlayer({ src, autoPlay = false, controls = true }) {
+function HlsPlayer({ src, autoPlay = false, controls = true, firstVideo=false }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -35,10 +35,11 @@ function HlsPlayer({ src, autoPlay = false, controls = true }) {
   }, [src, autoPlay]);
 
   return (
-    <video
+       <video
       ref={videoRef}
       controls={controls}
       autoPlay={autoPlay}
+      muted={firstVideo}
       style={{ width: "100%", maxHeight: "500px", background: "black" }}
     />
   );

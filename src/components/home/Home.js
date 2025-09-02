@@ -1,40 +1,51 @@
-import { Container, Card, Button } from "react-bootstrap"
-import React, {useEffect, useState} from "react";
+import { Container, Card, Button } from "react-bootstrap";
+import React, { useEffect, useState } from "react";
 import { ItemList } from "../itemlist/ItemList";
 import { Header } from "../header/Header";
 import { TopPan } from "../topPan/TopPan";
-
+import "../home/home.css";
 export const Home = () => {
-    const [data, setData] = useState([]);
+  const [data, setData] = useState([]);
+  const [hoveredVideo, setHoveredVideo] = useState(null);
 
-    useEffect(() => {
-     fetch("https://dispatch.whizti.com/api/publication/746")
+  useEffect(() => {
+    fetch("https://dispatch.whizti.com/api/publication/743")
       .then((response) => response.json())
       .then((json) => {
-       // console.log("API response:", json);
+        // console.log("API response:", json);
         setData(json);
       });
   }, []);
 
-  //console.log(data[0]);
   const categories = data?.response?.categories;
 
   return (
-   
-   <>
-    <Header />
-    <TopPan />
-      {categories?.length ? (
-              categories.map((cat, idx) => (
-          <Container key={cat.id} className="mt-5 ">
-              <div key={cat.id}><h1>{cat?.label ?? JSON.stringify(cat)}</h1> </div>
-             <ItemList  catid={cat.id}/>
-         </Container>
-         
-          ))
-            ) : (
-              <span>No categories found</span>
-            )}
-      </>
-  )
-}
+    <>
+      <Header />
+      <div className="home-container">
+        <div className="top-pan-wrapper">
+          {categories && (
+            <TopPan video={hoveredVideo} category={categories[0]} index={0} />
+          )}
+        </div>
+        <div className="item-list-wrapper">
+          {categories?.length ? (
+            categories.map((cat, idx) => (
+              <Container key={cat.id} className="mt-1 ">
+                <div key={cat.id}>
+                  <h2>{cat?.label ?? JSON.stringify(cat)}</h2>{" "}
+                </div>
+                <ItemList
+                  catid={cat.id}
+                  onHover={(video) => setHoveredVideo(video)}
+                />
+              </Container>
+            ))
+          ) : (
+            <span>No categories found</span>
+          )}
+        </div>
+      </div>
+    </>
+  );
+};
